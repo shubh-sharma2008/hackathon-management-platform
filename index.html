@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets character encoding to UTF-8 and makes the layout responsive on mobile screens -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Management Platform | CSE326 Project</title>
+
+    <!-- Links the external CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 1. HEADER & NAVIGATION BAR ==================== -->
+    <!-- Sticky header using Flexbox in CSS to align title on left and links on right -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <h1>Hackathon Management Platform</h1>
+                <span>CSE326 Internet Programming Project</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#announcements">Announcements</a>
+                <a href="#problems">Problems</a>
+                <a href="#register">Register &amp; Team</a>
+                <a href="#submit">Submit</a>
+                <a href="#judging">Judging</a>
+                <a href="#leaderboard">Leaderboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main centered container for all page content -->
+    <main class="container">
+
+        <!-- ==================== 2. HERO / OVERVIEW SECTION ==================== -->
+        <section class="hero-box">
+            <h2>Annual University Coding Hackathon 2026</h2>
+            <p>
+                A complete hackathon management system built for organizers and student participants.
+                Register individually, create your team, select a problem statement, submit your
+                project, and view live judging scores.
+            </p>
+            <div class="hero-buttons">
+                <a href="#register" class="btn btn-primary">Register Now</a>
+                <a href="#problems" class="btn btn-secondary">View Problem Statements</a>
+            </div>
+
+            <!-- 4-column summary grid showing key event numbers -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <strong>36 Hours</strong>
+                    <span>Coding Duration</span>
+                </div>
+                <div class="stat-item">
+                    <strong>4 Tracks</strong>
+                    <span>Problem Statements</span>
+                </div>
+                <div class="stat-item">
+                    <strong>5 Teams</strong>
+                    <span>Registered Squads</span>
+                </div>
+                <div class="stat-item">
+                    <strong>100 Marks</strong>
+                    <span>Judging Rubric</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ANNOUNCEMENTS BOARD ==================== -->
+                <section id="announcements" class="section-card">
+            <h2 class="section-title">Organizer Announcements</h2>
+            <p class="section-subtitle">Latest schedules, deadlines, and updates posted by event coordinators.</p>
+
+            <!-- Container where announcements are displayed -->
+            <div id="notice-list" class="notice-list">
+                <div class="notice-item urgent">
+                    <div class="notice-header">
+                        <span class="tag tag-red">URGENT</span>
+                        <small>Posted: Today, 10:30 AM</small>
+                    </div>
+                    <h3>Final Code Freeze &amp; GitHub Submission Deadline</h3>
+                    <p>All teams must push their final commits and submit their repository link in the Submission Portal below before 5:00 PM.</p>
+                </div>
+
+                <div class="notice-item info">
+                    <div class="notice-header">
+                        <span class="tag tag-blue">MENTORSHIP</span>
+                        <small>Posted: Today, 09:00 AM</small>
+                    </div>
+                    <h3>Round 1 Faculty Mentor Review in Lab 304</h3>
+                    <p>Faculty evaluators will visit each team desk between 11:30 AM and 1:00 PM to review project architecture and UI progress.</p>
+                </div>
+
+                <div class="notice-item open">
+                    <div class="notice-header">
+                        <span class="tag tag-green">REGISTRATION OPEN</span>
+                        <small>Posted: Yesterday</small>
+                    </div>
+                    <h3>Team Formation &amp; Track Selection</h3>
+                    <p>Participants who registered individually must finalize their 2 to 4 member team details before starting development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROBLEM STATEMENTS ==================== -->
+        <!-- 2x2 CSS Grid displaying the 4 problem statements -->
+        <section id="problems" class="section-card">
+            <h2 class="section-title">Problem Statements</h2>
+            <p class="section-subtitle">Choose one of the four official tracks below to build your solution.</p>
+
+            <div class="problems-grid">
+                <article class="problem-box">
+                    <span class="ps-code">PS-101 | Smart Campus</span>
+                    <h3>Automated Attendance &amp; Lab Utilization Tracker</h3>
+                    <p>Design a web dashboard that helps university departments monitor computer lab occupancy and student attendance without manual registers.</p>
+                    <p class="tech-note"><strong>Suggested Tech:</strong> HTML, CSS, SQL</p>
+                </article>
+
+                <article class="problem-box">
+                    <span class="ps-code">PS-102 | Sustainability</span>
+                    <h3>Campus Food Waste &amp; Hostel Mess Optimizer</h3>
+                    <p>Build a meal pre-booking interface for hostel students so mess managers can estimate daily food quantities and reduce waste.</p>
+                    <p class="tech-note"><strong>Suggested Tech:</strong> Web App, REST API, Charts</p>
+                </article>
+
+                <article class="problem-box">
+                    <span class="ps-code">PS-103 | Healthcare</span>
+                    <h3>Rural Tele-Consultation &amp; Prescription Locker</h3>
+                    <p>Create a lightweight, mobile-friendly portal allowing patients in low-bandwidth areas to store medical reports and book clinic slots.</p>
+                    <p class="tech-note"><strong>Suggested Tech:</strong> Responsive HTML/CSS, Cloud DB</p>
+                </article>
+
+                <article class="problem-box">
+                    <span class="ps-code">PS-104 | FinTech</span>
+                    <h3>Student Expense Splitter &amp; Budget Planner</h3>
+                    <p>Develop a simple personal finance tool for college students to split group project expenses and track monthly pocket-money budgets.</p>
+                    <p class="tech-note"><strong>Suggested Tech:</strong> Frontend UI, LocalStorage / PHP</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 5. REGISTRATION & TEAM CREATION ==================== -->
+        <!-- Two side-by-side registration forms -->
+        <section id="register" class="section-card">
+            <h2 class="section-title">Participant Registration &amp; Team Creation</h2>
+            <p class="section-subtitle">Complete Step 1 for individual registration, then create your team in Step 2.</p>
+
+            <div class="two-col-grid">
+                <!-- Form A: Individual Participant Registration -->
+                <form id="participant-form" class="form-box">
+                    <h3>Step 1: Participant Registration</h3>
+
+                    <label for="p-name">Full Name *</label>
+                    <input type="text" id="p-name" placeholder="e.g., Aarav Sharma" required>
+
+                    <label for="p-reg">University Registration No. *</label>
+                    <input type="text" id="p-reg" placeholder="e.g., 12408912" required>
+
+                    <label for="p-email">University Email *</label>
+                    <input type="email" id="p-email" placeholder="aarav@university.edu" required>
+
+                    <label for="p-role">Primary Role *</label>
+                    <select id="p-role" required>
+                        <option value="">-- Select Your Role --</option>
+                        <option value="Frontend Developer">Frontend Developer (HTML/CSS)</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="Pitch & Documentation">Pitch &amp; Documentation</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary full-width">Register Participant</button>
+                </form>
+
+                <!-- Form B: Team Creation -->
+                <form id="team-form" class="form-box">
+                    <h3>Step 2: Create Your Team</h3>
+
+                    <label for="t-name">Team Name *</label>
+                    <input type="text" id="t-name" placeholder="e.g., TechTitans" required>
+
+                    <label for="t-leader">Team Leader Name &amp; Reg No. *</label>
+                    <input type="text" id="t-leader" placeholder="e.g., Aarav Sharma (12408912)" required>
+
+                    <label for="t-members">Other Team Members (2-3 Names)</label>
+                    <input type="text" id="t-members" placeholder="e.g., Riya Verma, Kabir Singh">
+
+                    <label for="t-track">Selected Problem Statement *</label>
+                    <select id="t-track" required>
+                        <option value="">-- Choose Problem Track --</option>
+                        <option value="PS-101">PS-101: Smart Campus Lab Tracker</option>
+                        <option value="PS-102">PS-102: Hostel Mess Optimizer</option>
+                        <option value="PS-103">PS-103: Rural Tele-Consultation</option>
+                        <option value="PS-104">PS-104: Student Expense Splitter</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary full-width">Create Team</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 6. PROJECT SUBMISSION PORTAL ==================== -->
+        <section id="submit" class="section-card">
+            <h2 class="section-title">Project Submission Portal</h2>
+            <p class="section-subtitle">Submit your final GitHub repository and live hosted demo link for evaluation.</p>
+
+            <form id="submission-form" class="form-box">
+                <div class="two-col-grid">
+                    <div>
+                        <label for="sub-team">Registered Team Name *</label>
+                        <input type="text" id="sub-team" placeholder="e.g., CodeCrafters" required>
+                    </div>
+                    <div>
+                        <label for="sub-title">Project Title *</label>
+                        <input type="text" id="sub-title" placeholder="e.g., SmartLab Monitor" required>
+                    </div>
+                </div>
+
+                <div class="two-col-grid">
+                    <div>
+                        <label for="sub-github">GitHub Repository URL *</label>
+                        <input type="url" id="sub-github" placeholder="https://github.com/username/project" required>
+                    </div>
+                    <div>
+                        <label for="sub-demo">Live Demo / Video Link *</label>
+                        <input type="url" id="sub-demo" placeholder="https://your-demo-link.com" required>
+                    </div>
+                </div>
+
+                <label for="sub-desc">Brief Project Description &amp; Tech Stack *</label>
+                <textarea id="sub-desc" rows="3" placeholder="Summarize what problem your project solves and list the technologies used..." required></textarea>
+
+                <button type="submit" class="btn btn-primary">Submit Final Project</button>
+            </form>
+        </section>
+
+        <!-- ==================== 7. JUDGING CRITERIA ==================== -->
+        <section id="judging" class="section-card">
+            <h2 class="section-title">Judging Criteria (Total: 100 Points)</h2>
+            <p class="section-subtitle">Projects are evaluated by faculty and industry judges using the rubric below.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Evaluation Parameter</th>
+                            <th>What Judges Look For</th>
+                            <th>Max Marks</th>
+                            <th>Weightage Bar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Innovation &amp; Relevance</strong></td>
+                            <td>Originality of the idea and direct alignment with the problem statement.</td>
+                            <td><strong>30</strong></td>
+                            <td><div class="bar-bg"><div class="bar-fill" style="width: 30%;"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Technical Implementation</strong></td>
+                            <td>Clean code structure, working features, and proper use of web technologies.</td>
+                            <td><strong>35</strong></td>
+                            <td><div class="bar-bg"><div class="bar-fill" style="width: 35%;"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. User Interface &amp; Usability</strong></td>
+                            <td>Responsive layout, clear navigation, and ease of use for end users.</td>
+                            <td><strong>20</strong></td>
+                            <td><div class="bar-bg"><div class="bar-fill" style="width: 20%;"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Presentation &amp; Live Demo</strong></td>
+                            <td>Clarity of explanation, live working demo, and Q&amp;A handling.</td>
+                            <td><strong>15</strong></td>
+                            <td><div class="bar-bg"><div class="bar-fill" style="width: 15%;"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 8. SCORES & LIVE LEADERBOARD ==================== -->
+        <!-- Static leaderboard table, already sorted by total score -->
+        <section id="leaderboard" class="section-card">
+            <h2 class="section-title">Scores &amp; Live Leaderboard</h2>
+            <p class="section-subtitle">Official team standings ranked by total judge score.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Team Name</th>
+                            <th>Track</th>
+                            <th>Innovation (30)</th>
+                            <th>Tech (35)</th>
+                            <th>UI/UX (20)</th>
+                            <th>Demo (15)</th>
+                            <th>Total Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rank-first">
+                            <td><strong>#1</strong></td>
+                            <td><strong>ByteBuilders</strong></td>
+                            <td>PS-101</td>
+                            <td>28</td>
+                            <td>33</td>
+                            <td>18</td>
+                            <td>14</td>
+                            <td><strong>93 / 100</strong></td>
+                        </tr>
+                        <tr class="rank-second">
+                            <td><strong>#2</strong></td>
+                            <td><strong>SyntaxSquad</strong></td>
+                            <td>PS-103</td>
+                            <td>27</td>
+                            <td>31</td>
+                            <td>19</td>
+                            <td>13</td>
+                            <td><strong>90 / 100</strong></td>
+                        </tr>
+                        <tr class="rank-third">
+                            <td><strong>#3</strong></td>
+                            <td><strong>CodeCrafters</strong></td>
+                            <td>PS-102</td>
+                            <td>26</td>
+                            <td>30</td>
+                            <td>17</td>
+                            <td>14</td>
+                            <td><strong>87 / 100</strong></td>
+                        </tr>
+                        <tr class="">
+                            <td><strong>#4</strong></td>
+                            <td><strong>WebWizards</strong></td>
+                            <td>PS-104</td>
+                            <td>24</td>
+                            <td>28</td>
+                            <td>16</td>
+                            <td>12</td>
+                            <td><strong>80 / 100</strong></td>
+                        </tr>
+                        <tr class="">
+                            <td><strong>#5</strong></td>
+                            <td><strong>PixelPioneers</strong></td>
+                            <td>PS-101</td>
+                            <td>22</td>
+                            <td>26</td>
+                            <td>17</td>
+                            <td>11</td>
+                            <td><strong>76 / 100</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="footer">
+        <p><strong>Hackathon Management Platform</strong> &mdash; CSE326 Internet Programming Project</p>
+        <p>Built using HTML5 and CSS3 | School of Computer Science &amp; Engineering</p>
+    </footer>
+</body>
+</html>

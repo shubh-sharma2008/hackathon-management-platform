@@ -352,7 +352,7 @@ textarea:focus {
     border-color: #2b6cb0;
 }
 
-/* Green confirmation text style for form feedback */
+/* Green confirmation text shown by JavaScript when a form is submitted */
 .form-feedback {
     margin-top: 10px;
     font-size: 13px;

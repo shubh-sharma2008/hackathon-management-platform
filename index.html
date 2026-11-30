@@ -57,7 +57,7 @@
                     <span>Problem Statements</span>
                 </div>
                 <div class="stat-item">
-                    <strong id="team-count-display">5 Teams</strong>
+                    <strong>5 Teams</strong>
                     <span>Registered Squads</span>
                 </div>
                 <div class="stat-item">
@@ -68,22 +68,9 @@
         </section>
 
         <!-- ==================== 3. ANNOUNCEMENTS BOARD ==================== -->
-        <!-- Includes a simple Organizer Box to post live announcements using JavaScript -->
-        <section id="announcements" class="section-card">
+                <section id="announcements" class="section-card">
             <h2 class="section-title">Organizer Announcements</h2>
             <p class="section-subtitle">Latest schedules, deadlines, and updates posted by event coordinators.</p>
-
-            <!-- Organizer Quick-Post Bar (Handled by script.js) -->
-            <form id="announcement-form" class="inline-admin-box">
-                <input type="text" id="ann-title" placeholder="Organizer: Type new announcement title..." required>
-                <select id="ann-tag">
-                    <option value="URGENT">URGENT</option>
-                    <option value="MENTORSHIP">MENTORSHIP</option>
-                    <option value="INFO">INFO</option>
-                </select>
-                <input type="text" id="ann-desc" placeholder="Short message details..." required>
-                <button type="submit" class="btn btn-primary">Post Notice</button>
-            </form>
 
             <!-- Container where announcements are displayed -->
             <div id="notice-list" class="notice-list">
@@ -127,7 +114,7 @@
                     <span class="ps-code">PS-101 | Smart Campus</span>
                     <h3>Automated Attendance &amp; Lab Utilization Tracker</h3>
                     <p>Design a web dashboard that helps university departments monitor computer lab occupancy and student attendance without manual registers.</p>
-                    <p class="tech-note"><strong>Suggested Tech:</strong> HTML, CSS, JavaScript, SQL</p>
+                    <p class="tech-note"><strong>Suggested Tech:</strong> HTML, CSS, SQL</p>
                 </article>
 
                 <article class="problem-box">
@@ -154,7 +141,7 @@
         </section>
 
         <!-- ==================== 5. REGISTRATION & TEAM CREATION ==================== -->
-        <!-- Two side-by-side forms connected to JavaScript for instant confirmation & leaderboard sync -->
+        <!-- Two side-by-side registration forms -->
         <section id="register" class="section-card">
             <h2 class="section-title">Participant Registration &amp; Team Creation</h2>
             <p class="section-subtitle">Complete Step 1 for individual registration, then create your team in Step 2.</p>
@@ -176,15 +163,13 @@
                     <label for="p-role">Primary Role *</label>
                     <select id="p-role" required>
                         <option value="">-- Select Your Role --</option>
-                        <option value="Frontend Developer">Frontend Developer (HTML/CSS/JS)</option>
+                        <option value="Frontend Developer">Frontend Developer (HTML/CSS)</option>
                         <option value="Backend Developer">Backend Developer</option>
                         <option value="UI/UX Designer">UI/UX Designer</option>
                         <option value="Pitch & Documentation">Pitch &amp; Documentation</option>
                     </select>
 
                     <button type="submit" class="btn btn-primary full-width">Register Participant</button>
-                    <!-- JavaScript writes confirmation text inside this paragraph -->
-                    <p id="participant-msg" class="form-feedback"></p>
                 </form>
 
                 <!-- Form B: Team Creation -->
@@ -210,8 +195,6 @@
                     </select>
 
                     <button type="submit" class="btn btn-primary full-width">Create Team</button>
-                    <!-- JavaScript writes confirmation text inside this paragraph -->
-                    <p id="team-msg" class="form-feedback"></p>
                 </form>
             </div>
         </section>
@@ -248,7 +231,6 @@
                 <textarea id="sub-desc" rows="3" placeholder="Summarize what problem your project solves and list the technologies used..." required></textarea>
 
                 <button type="submit" class="btn btn-primary">Submit Final Project</button>
-                <p id="submission-msg" class="form-feedback"></p>
             </form>
         </section>
 
@@ -298,34 +280,10 @@
         </section>
 
         <!-- ==================== 8. SCORES & LIVE LEADERBOARD ==================== -->
-        <!-- Includes a Judge Score Entry Form + Search Filter + Auto-Sorted Table in script.js -->
+        <!-- Static leaderboard table, already sorted by total score -->
         <section id="leaderboard" class="section-card">
             <h2 class="section-title">Scores &amp; Live Leaderboard</h2>
-            <p class="section-subtitle">Official team standings automatically ranked by total judge score.</p>
-
-            <!-- Judge Score Entry Box (Allows organizers/judges to update or add team scores) -->
-            <form id="score-form" class="judge-score-box">
-                <h3>Judge Panel: Enter / Update Team Marks</h3>
-                <div class="score-inputs-grid">
-                    <input type="text" id="sc-team" placeholder="Team Name (e.g., ByteBuilders)" required>
-                    <select id="sc-track">
-                        <option value="PS-101">PS-101</option>
-                        <option value="PS-102">PS-102</option>
-                        <option value="PS-103">PS-103</option>
-                        <option value="PS-104">PS-104</option>
-                    </select>
-                    <input type="number" id="sc-inno" min="0" max="30" placeholder="Innovation (0-30)" required>
-                    <input type="number" id="sc-tech" min="0" max="35" placeholder="Tech (0-35)" required>
-                    <input type="number" id="sc-ui" min="0" max="20" placeholder="UI/UX (0-20)" required>
-                    <input type="number" id="sc-demo" min="0" max="15" placeholder="Demo (0-15)" required>
-                    <button type="submit" class="btn btn-primary">Save Score</button>
-                </div>
-            </form>
-
-            <!-- Search bar to filter teams by name or track -->
-            <div class="search-bar">
-                <input type="text" id="search-team" placeholder="Search team name or track (e.g., PS-101)...">
-            </div>
+            <p class="section-subtitle">Official team standings ranked by total judge score.</p>
 
             <div class="table-wrapper">
                 <table>
@@ -341,8 +299,58 @@
                             <th>Total Score</th>
                         </tr>
                     </thead>
-                    <!-- JavaScript dynamically renders and sorts all table rows inside this tbody -->
-                    <tbody id="leaderboard-body"></tbody>
+                    <tbody>
+                        <tr class="rank-first">
+                            <td><strong>#1</strong></td>
+                            <td><strong>ByteBuilders</strong></td>
+                            <td>PS-101</td>
+                            <td>28</td>
+                            <td>33</td>
+                            <td>18</td>
+                            <td>14</td>
+                            <td><strong>93 / 100</strong></td>
+                        </tr>
+                        <tr class="rank-second">
+                            <td><strong>#2</strong></td>
+                            <td><strong>SyntaxSquad</strong></td>
+                            <td>PS-103</td>
+                            <td>27</td>
+                            <td>31</td>
+                            <td>19</td>
+                            <td>13</td>
+                            <td><strong>90 / 100</strong></td>
+                        </tr>
+                        <tr class="rank-third">
+                            <td><strong>#3</strong></td>
+                            <td><strong>CodeCrafters</strong></td>
+                            <td>PS-102</td>
+                            <td>26</td>
+                            <td>30</td>
+                            <td>17</td>
+                            <td>14</td>
+                            <td><strong>87 / 100</strong></td>
+                        </tr>
+                        <tr class="">
+                            <td><strong>#4</strong></td>
+                            <td><strong>WebWizards</strong></td>
+                            <td>PS-104</td>
+                            <td>24</td>
+                            <td>28</td>
+                            <td>16</td>
+                            <td>12</td>
+                            <td><strong>80 / 100</strong></td>
+                        </tr>
+                        <tr class="">
+                            <td><strong>#5</strong></td>
+                            <td><strong>PixelPioneers</strong></td>
+                            <td>PS-101</td>
+                            <td>22</td>
+                            <td>26</td>
+                            <td>17</td>
+                            <td>11</td>
+                            <td><strong>76 / 100</strong></td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </section>
@@ -352,10 +360,7 @@
     <!-- ==================== 9. FOOTER ==================== -->
     <footer class="footer">
         <p><strong>Hackathon Management Platform</strong> &mdash; CSE326 Internet Programming Project</p>
-        <p>Built using HTML5, CSS3, and Vanilla JavaScript | School of Computer Science &amp; Engineering</p>
+        <p>Built using HTML5 and CSS3 | School of Computer Science &amp; Engineering</p>
     </footer>
-
-    <!-- Links the external JavaScript file at the bottom so HTML loads first -->
-    <script src="script.js"></script>
 </body>
 </html>
